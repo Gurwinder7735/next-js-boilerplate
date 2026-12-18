@@ -75,7 +75,7 @@ describe("LoginForm", () => {
       target: { value: "StrongPass123!" },
     });
     fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
-    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/dashboard"));
+    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/en/dashboard"));
     expect(store.getState().auth.user?.email).toBe("ada@example.com");
   });
 });

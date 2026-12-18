@@ -50,7 +50,8 @@ Not all API requests follow the same path — routing depends on whether the cal
 - **UI Components (`@workspace/ui-components`)**: Always use components from `@workspace/ui-components` (and `@workspace/ui-components/icons`). Do not create duplicate primitive UI components.
 - **Centralized Endpoints**: Define all API paths in `src/lib/api/endpoints/` and wrap them with `baseApi.injectEndpoints(...)` in `src/features/<feature>/api/`. Never hardcode URLs inside components.
 - **Feature-Wise Store Slices**: Global client state lives under `src/store/slices/<slice>/` with co-located `<slice>.slice.ts`, `<slice>.selectors.ts`, `<slice>.types.ts`, `<slice>.slice.test.ts`, and `index.ts`. Never store tokens in Redux or `localStorage`.
-- **Next.js 16 Proxy (`src/proxy.ts`)**: `src/proxy.ts` replaces deprecated `middleware.ts` and only attaches correlation/security headers — never treat cookie existence as proof of authentication.
+- **Next.js 16 Proxy (`src/proxy.ts`)**: `src/proxy.ts` replaces deprecated `middleware.ts`, handles locale negotiation/redirection (`/[locale]/...`) for page routes while leaving `/api/*` untouched, and attaches correlation/security headers — never treat cookie existence as proof of authentication.
+- **Localization (`src/i18n/`)**: Supports `en`, `hi`, `es`, and `ar` (RTL) via `src/app/[locale]/`, typed dictionaries in `src/i18n/dictionaries/*.json`, `getServerI18n` on the server, `useI18n` / `useTranslations` on the client, and `<LocaleSwitcher />` with `NEXT_LOCALE` cookie persistence.
 
 ## Documentation Index
 

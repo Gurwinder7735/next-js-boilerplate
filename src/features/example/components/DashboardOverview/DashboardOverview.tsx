@@ -13,35 +13,44 @@ import {
   Text,
 } from "@workspace/ui-components";
 import { PermissionGate } from "@/components/shared/PermissionGate";
+import { useTranslations } from "@/i18n";
 import { useGetBackendHealthQuery } from "../../api/health.api";
 import type { DashboardOverviewProps } from "./DashboardOverview.types";
 
 export function DashboardOverview({ initialHealth, user }: DashboardOverviewProps) {
+  const t = useTranslations();
   const { data, isLoading, isFetching, isError, refetch } = useGetBackendHealthQuery();
   const health = data ?? initialHealth;
   const mongoStatus =
-    health?.info?.mongodb?.status ?? health?.details?.mongodb?.status ?? "unknown";
+    health?.info?.mongodb?.status ?? health?.details?.mongodb?.status ?? t("common.unknown");
   const redisInfo = health?.info?.redis ?? health?.details?.redis;
-  const redisLabel = redisInfo?.mode === "disabled" ? "Disabled" : (redisInfo?.status ?? "unknown");
+  const redisLabel =
+    redisInfo?.mode === "disabled"
+      ? t("common.disabled")
+      : (redisInfo?.status ?? t("common.unknown"));
 
   return (
     <Stack gap="lg">
       <Stack direction="row" justify="between" align="center" wrap>
         <Stack gap="xs">
-          <Heading variant="h1">Workspace Overview</Heading>
+          <Heading variant="h1">{t("dashboard.overviewTitle")}</Heading>
           <Text variant="body-sm" tone="muted">
-            Signed in as {user.displayName} via same-origin Next.js BFF proxy.
+            {t("dashboard.signedInAsProxy", { name: user.displayName })}
           </Text>
         </Stack>
         <Stack direction="row" gap="sm" align="center">
           <Badge
-            label={health?.status === "ok" ? "Backend Connected" : "Backend Check Pending"}
+            label={
+              health?.status === "ok"
+                ? t("dashboard.backendConnected")
+                : t("dashboard.backendCheckPending")
+            }
             tone={health?.status === "ok" ? "success" : "warning"}
             variant="soft"
             size="md"
           />
           <Button variant="secondary" size="sm" loading={isFetching} onClick={() => void refetch()}>
-            Refresh Status
+            {t("dashboard.refreshStatus")}
           </Button>
         </Stack>
       </Stack>
@@ -49,8 +58,8 @@ export function DashboardOverview({ initialHealth, user }: DashboardOverviewProp
       {isError && !health ? (
         <Alert
           tone="warning"
-          title="Backend Health Unavailable"
-          message="Ensure nest-js-boilerplate is running and BACKEND_API_URL is configured."
+          title={t("dashboard.backendHealthUnavailableTitle")}
+          message={t("dashboard.backendHealthUnavailableMessage")}
         />
       ) : null}
 
@@ -59,19 +68,19 @@ export function DashboardOverview({ initialHealth, user }: DashboardOverviewProp
       ) : (
         <Grid columns={3} gap="md">
           <StatCard
-            label="Session Auth"
+            label={t("dashboard.sessionAuthLabel")}
             value={user.authMode.toUpperCase()}
-            helperText="Verified via HttpOnly cookie + /api/v1/auth/me"
+            helperText={t("dashboard.sessionAuthHelper")}
           />
           <StatCard
-            label="MongoDB Status"
+            label={t("dashboard.mongoStatusLabel")}
             value={mongoStatus.toUpperCase()}
-            helperText="Checked via /api/proxy/health/readiness"
+            helperText={t("dashboard.mongoStatusHelper")}
           />
           <StatCard
-            label="Redis Cache"
+            label={t("dashboard.redisCacheLabel")}
             value={redisLabel.toUpperCase()}
-            helperText="Optional infrastructure service"
+            helperText={t("dashboard.redisCacheHelper")}
           />
         </Grid>
       )}
@@ -79,16 +88,18 @@ export function DashboardOverview({ initialHealth, user }: DashboardOverviewProp
       <KeyValueList
         columns={2}
         items={[
-          { label: "User ID", value: <Text variant="code">{user.id}</Text> },
-          { label: "Email", value: user.email ?? "Not provided" },
+          { label: t("dashboard.userIdLabel"), value: <Text variant="code">{user.id}</Text> },
+          { label: t("dashboard.emailLabel"), value: user.email ?? t("common.notProvided") },
           {
-            label: "Roles",
-            value: user.roles.length > 0 ? user.roles.join(", ") : "None assigned",
+            label: t("dashboard.rolesLabel"),
+            value: user.roles.length > 0 ? user.roles.join(", ") : t("common.noneAssigned"),
           },
           {
-            label: "Permissions",
+            label: t("dashboard.permissionsLabel"),
             value:
-              user.permissions.length > 0 ? `${user.permissions.length} granted` : "None granted",
+              user.permissions.length > 0
+                ? t("dashboard.permissionsGranted", { count: user.permissions.length })
+                : t("common.noneGranted"),
           },
         ]}
       />
@@ -98,15 +109,15 @@ export function DashboardOverview({ initialHealth, user }: DashboardOverviewProp
         fallback={
           <Alert
             tone="info"
-            title="RBAC Example"
-            message="Users with the users.read permission see administrative capabilities here."
+            title={t("dashboard.rbacExampleTitle")}
+            message={t("dashboard.rbacExampleMessage")}
           />
         }
       >
         <Alert
           tone="success"
-          title="RBAC Verified"
-          message="Your account holds users.read permission and can inject feature modules consuming /api/proxy/users, /api/proxy/roles, and custom backend endpoints."
+          title={t("dashboard.rbacVerifiedTitle")}
+          message={t("dashboard.rbacVerifiedMessage")}
         />
       </PermissionGate>
     </Stack>

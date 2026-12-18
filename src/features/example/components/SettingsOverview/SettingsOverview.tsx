@@ -20,6 +20,7 @@ import {
 } from "@workspace/ui-components";
 import { GlobalErrorFallback } from "@/components/feedback/GlobalErrorFallback";
 import { PermissionGate } from "@/components/shared/PermissionGate";
+import { useI18n } from "@/i18n";
 import { useGetSettingsQuery } from "../../api/settings.api";
 import { useSettingsMutations } from "../../hooks/useSettingsMutations";
 import { fallbackRateSchema, type FallbackRateFormValues } from "../../schemas/settings.schemas";
@@ -28,6 +29,7 @@ import { formatCycleTypeLabel, formatWeightUnitLabel } from "../../utils/setting
 import type { SettingsOverviewProps } from "./SettingsOverview.types";
 
 export function SettingsOverview({ initialSettings, user }: SettingsOverviewProps) {
+  const { t, format } = useI18n();
   const { data, isLoading, isError, error, refetch } = useGetSettingsQuery();
   const settings = data ?? initialSettings ?? null;
   const { saveWeightUnit, saveCycleType, saveFallbackRate, isSaving } = useSettingsMutations();
@@ -61,7 +63,7 @@ export function SettingsOverview({ initialSettings, user }: SettingsOverviewProp
     return (
       <GlobalErrorFallback
         error={error}
-        title="Could not load workspace settings"
+        title={t("dashboard.settings.loadErrorTitle")}
         onRetry={() => void refetch()}
       />
     );
@@ -70,9 +72,9 @@ export function SettingsOverview({ initialSettings, user }: SettingsOverviewProp
   if (!settings) {
     return (
       <EmptyState
-        title="No workspace settings initialized"
-        description="Configure your backend PIN and settings to populate the workspace."
-        actionLabel="Refresh"
+        title={t("dashboard.settings.emptyTitle")}
+        description={t("dashboard.settings.emptyDescription")}
+        actionLabel={t("common.refresh")}
         onAction={() => void refetch()}
       />
     );
@@ -82,73 +84,92 @@ export function SettingsOverview({ initialSettings, user }: SettingsOverviewProp
     <Stack gap="lg">
       <Stack direction="row" justify="between" align="center" wrap>
         <Stack gap="xs">
-          <Heading variant="h1">Workspace Overview</Heading>
+          <Heading variant="h1">{t("dashboard.overviewTitle")}</Heading>
           <Text variant="body-sm" tone="muted">
-            Signed in as {user.displayName} via BFF session proxy.
+            {t("dashboard.signedInAsSessionProxy", { name: user.displayName })}
           </Text>
         </Stack>
-        <Badge label="Protected SSR + RTK Query" tone="success" variant="soft" size="md" />
+        <Badge
+          label={t("dashboard.settings.protectedBadge")}
+          tone="success"
+          variant="soft"
+          size="md"
+        />
       </Stack>
 
       <Grid columns={3} gap="md">
         <StatCard
-          label="Weight Unit"
+          label={t("dashboard.settings.weightUnitLabel")}
           value={settings.weightUnit}
-          helperText={formatWeightUnitLabel(settings.weightUnit)}
+          helperText={formatWeightUnitLabel(settings.weightUnit, t)}
         />
         <StatCard
-          label="Billing Cycle"
+          label={t("dashboard.settings.billingCycleLabel")}
           value={settings.cycleType}
-          helperText={formatCycleTypeLabel(settings.cycleType)}
+          helperText={formatCycleTypeLabel(settings.cycleType, t)}
         />
         <StatCard
-          label="Auto-Lock Timeout"
-          value={`${settings.autoLockMinutes} min`}
-          helperText="Inactivity lock duration"
+          label={t("dashboard.settings.autoLockLabel")}
+          value={t("dashboard.settings.autoLockValue", {
+            minutes: format.number(settings.autoLockMinutes),
+          })}
+          helperText={t("dashboard.settings.autoLockHelper")}
         />
       </Grid>
 
       <KeyValueList
         columns={2}
         items={[
-          { label: "Backup Path", value: <Text variant="code">{settings.backupPath}</Text> },
-          { label: "Fallback Rate", value: `${settings.fallbackRate}` },
-          { label: "Shop Name", value: settings.shopName ?? "Not configured" },
-          { label: "GSTIN", value: settings.shopGstin ?? "Not configured" },
+          {
+            label: t("dashboard.settings.backupPathLabel"),
+            value: <Text variant="code">{settings.backupPath}</Text>,
+          },
+          {
+            label: t("dashboard.settings.fallbackRateLabel"),
+            value: format.number(settings.fallbackRate),
+          },
+          {
+            label: t("dashboard.settings.shopNameLabel"),
+            value: settings.shopName ?? t("common.notConfigured"),
+          },
+          {
+            label: t("dashboard.settings.gstinLabel"),
+            value: settings.shopGstin ?? t("common.notConfigured"),
+          },
         ]}
       />
 
       <PermissionGate permissions={["settings:write"]}>
         <FormSection
-          title="Operational Preferences"
-          description="Updates are dispatched through /api/proxy/settings/* with CSRF protection and RTK Query tag invalidation."
+          title={t("dashboard.settings.operationalPrefsTitle")}
+          description={t("dashboard.settings.operationalPrefsDescription")}
           actions={
             <Button
               variant="primary"
               loading={isSaving}
               onClick={handleSubmit((values) => saveFallbackRate(values.rate))}
             >
-              Save Fallback Rate
+              {t("dashboard.settings.saveFallbackRate")}
             </Button>
           }
         >
           <Grid columns={3} gap="md">
             <Select
-              label="Weight Unit"
+              label={t("dashboard.settings.weightUnitLabel")}
               value={settings.weightUnit}
               options={[
-                { label: "Liters (L)", value: "L" },
-                { label: "Kilograms (kg)", value: "kg" },
+                { label: t("dashboard.settings.litersLabel"), value: "L" },
+                { label: t("dashboard.settings.kilogramsLabel"), value: "kg" },
               ]}
               onChange={(val) => void saveWeightUnit(val as WeightUnit)}
               disabled={isSaving}
             />
             <Select
-              label="Settlement Cycle"
+              label={t("dashboard.settings.settlementCycleLabel")}
               value={settings.cycleType}
               options={[
-                { label: "Monthly", value: "MONTHLY" },
-                { label: "10-Day", value: "TEN_DAY" },
+                { label: t("dashboard.settings.monthlyLabel"), value: "MONTHLY" },
+                { label: t("dashboard.settings.tenDayLabel"), value: "TEN_DAY" },
               ]}
               onChange={(val) => void saveCycleType(val as CycleType)}
               disabled={isSaving}
@@ -158,7 +179,7 @@ export function SettingsOverview({ initialSettings, user }: SettingsOverviewProp
               control={control}
               render={({ field }) => (
                 <NumberInput
-                  label="Fallback Rate"
+                  label={t("dashboard.settings.fallbackRateLabel")}
                   name={field.name}
                   value={field.value}
                   min={0}

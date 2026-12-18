@@ -1,22 +1,25 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { Alert, Button, Input, PasswordInput, Stack, useToast } from "@workspace/ui-components";
 import { APP_CONFIG } from "@/config";
+import { useI18n } from "@/i18n";
 import { extractFieldValidationErrors, getUserFriendlyErrorMessage } from "@/lib/errors";
 import { useLoginWithCredentialsMutation } from "../../api/auth.api";
-import { loginSchema, type LoginFormValues } from "../../schemas/auth.schemas";
+import { createLoginSchema, type LoginFormValues } from "../../schemas/auth.schemas";
 import { sanitizeRedirectPath } from "../../utils/auth-redirect";
 import type { LoginFormProps } from "./LoginForm.types";
 
 export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
   const router = useRouter();
   const toast = useToast();
+  const { locale, t } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const [loginUser, { isLoading }] = useLoginWithCredentialsMutation();
+  const schema = useMemo(() => createLoginSchema(t), [t]);
 
   const {
     control,
@@ -24,7 +27,7 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
     setError,
     formState: { errors },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(schema),
     defaultValues: { email: "", password: "" },
   });
 
@@ -32,9 +35,11 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
     setServerError(null);
     try {
       await loginUser(values).unwrap();
-      toast.success("Signed in successfully.");
+      toast.success(t("auth.login.successToast"));
       onSuccess?.();
-      router.replace(sanitizeRedirectPath(redirectTo, APP_CONFIG.defaultRedirectAfterLogin));
+      router.replace(
+        sanitizeRedirectPath(redirectTo, APP_CONFIG.defaultRedirectAfterLogin, locale),
+      );
     } catch (err) {
       const fieldErrors = extractFieldValidationErrors(err);
       if (fieldErrors.email) {
@@ -51,7 +56,7 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <Stack gap="md">
         {serverError ? (
-          <Alert tone="error" title="Authentication Failed" message={serverError} />
+          <Alert tone="error" title={t("auth.login.failedTitle")} message={serverError} />
         ) : null}
 
         <Controller
@@ -59,10 +64,10 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
           control={control}
           render={({ field }) => (
             <Input
-              label="Email Address"
+              label={t("auth.login.emailLabel")}
               name={field.name}
               type="email"
-              placeholder="you@example.com"
+              placeholder={t("auth.login.emailPlaceholder")}
               value={field.value}
               onChange={field.onChange}
               error={errors.email?.message}
@@ -77,9 +82,9 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="Password"
+              label={t("auth.login.passwordLabel")}
               name={field.name}
-              placeholder="Enter your password"
+              placeholder={t("auth.login.passwordPlaceholder")}
               value={field.value}
               onChange={field.onChange}
               error={errors.password?.message}
@@ -90,7 +95,7 @@ export function LoginForm({ redirectTo, onSuccess }: LoginFormProps) {
         />
 
         <Button type="submit" variant="primary" fullWidth loading={isLoading}>
-          Sign In
+          {t("auth.login.submit")}
         </Button>
       </Stack>
     </form>

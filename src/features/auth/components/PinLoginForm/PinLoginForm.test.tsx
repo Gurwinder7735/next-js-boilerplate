@@ -74,7 +74,7 @@ describe("PinLoginForm", () => {
 
     fireEvent.change(pinInput, { target: { value: "1234" } });
     fireEvent.click(screen.getByRole("button", { name: /unlock workspace/i }));
-    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/dashboard"));
+    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/en/dashboard"));
   });
 
   it("renders PIN setup flow when backend reports hasPin: false and submits setup", async () => {

@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "description": "أساس واجهة أمامية جاهز للإنتاج باستخدام Next.js App Router.",
+    "homeTitle": "الرئيسية",
+    "loginTitle": "تسجيل الدخول",
+    "registerTitle": "إنشاء حساب",
+    "forgotPasswordTitle": "استعادة الوصول",
+    "dashboardTitle": "لوحة التحكم"
+  },
+  "common": {
+    "language": "اللغة",
+    "switchLanguage": "تغيير اللغة",
+    "openNavMenu": "فتح قائمة التنقل",
+    "switchToDarkMode": "التبديل إلى الوضع الداكن",
+    "switchToLightMode": "التبديل إلى الوضع الفاتح",
+    "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج",
+    "goHome": "العودة للرئيسية",
+    "refresh": "تحديث",
+    "retry": "إعادة المحاولة",
+    "save": "حفظ",
+    "notProvided": "غير متوفر",
+    "notConfigured": "غير مهيأ",
+    "noneAssigned": "لا يوجد تعيين",
+    "noneGranted": "لا توجد صلاحيات",
+    "unknown": "غير معروف",
+    "disabled": "معطل",
+    "correlationId": "معرّف الارتباط: {id}"
+  },
+  "nav": {
+    "workspaceSection": "مساحة العمل",
+    "dashboard": "لوحة التحكم"
+  },
+  "home": {
+    "badge": "Next.js App Router + RTK Query + وكيل BFF",
+    "headline": "قالب {appName}",
+    "lead": "أساس واجهة أمامية جاهز للإنتاج يتضمن مصادقة BFF من نفس الأصل، وإعادة مصادقة مركزية عبر RTK Query، وTypeScript صارم، والتوطين، ومكتبة @workspace/ui-components.",
+    "signInCta": "تسجيل الدخول",
+    "openDashboardCta": "فتح لوحة التحكم",
+    "cards": {
+      "security": {
+        "subtitle": "الأمان",
+        "title": "وكيل Next.js BFF",
+        "description": "لا تتصل طلبات المتصفح بواجهات API الخارجية مباشرة. تتم معالجة ملفات تعريف الارتباط HttpOnly وفحوصات CSRF ومعرفات الارتباط على الخادم."
+      },
+      "state": {
+        "subtitle": "الحالة",
+        "title": "Redux Toolkit و RTK Query",
+        "description": "إنشاء مخزن لكل طلب، وثوابت نقاط نهاية مركزية، وتجديد رمز 401 محمي بقفل التزامن."
+      },
+      "designSystem": {
+        "subtitle": "نظام التصميم",
+        "title": "@workspace/ui-components",
+        "description": "جميع العناصر الأساسية والتخطيطات والجداول والنماذج وحالات الاستجابة تأتي مباشرة من حزمة المكونات المشتركة."
+      }
+    }
+  },
+  "auth": {
+    "portalLabel": "بوابة مساحة العمل",
+    "portalDescription": "سير عمل منظم، وصول قائم على الأدوار، وعمليات متكاملة مرنة.",
+    "securityTitle": "خط الأساس لأمان الإنتاج",
+    "securityDescription": "وكيل جلسة من نفس الأصل، وحماية CSRF، وقابلية تدقيق موحدة جاهزة للاستخدام.",
+    "signedOutInOtherTab": "تم تسجيل الخروج من علامة تبويب أخرى.",
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "سجّل الدخول ببريدك الإلكتروني وكلمة المرور للوصول إلى مساحة العمل.",
+      "createAccountLink": "إنشاء حساب",
+      "forgotPasswordLink": "نسيت كلمة المرور؟",
+      "emailLabel": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "successToast": "تم تسجيل الدخول بنجاح.",
+      "failedTitle": "فشلت المصادقة"
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "subtitle": "سجّل حساب مساحة عمل جديد عبر /api/auth/register.",
+      "backToSignIn": "العودة إلى تسجيل الدخول",
+      "fullNameLabel": "الاسم الكامل",
+      "emailLabel": "البريد الإلكتروني",
+      "passwordLabel": "كلمة المرور",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "submit": "إنشاء حساب",
+      "successToast": "تم تسجيل الحساب."
+    },
+    "forgotPassword": {
+      "title": "استعادة الوصول",
+      "subtitle": "نموذج استعادة كلمة المرور متصل بـ /api/auth/forgot-password.",
+      "backToSignIn": "العودة إلى تسجيل الدخول",
+      "accountEmailLabel": "بريد الحساب الإلكتروني",
+      "submit": "إرسال رابط الاستعادة",
+      "successToast": "تم طلب تعليمات الاستعادة.",
+      "successAlert": "إذا كان هناك حساب يطابق هذا البريد الإلكتروني، فقد تم إرسال تعليمات الاستعادة."
+    },
+    "pin": {
+      "accessPinLabel": "رمز الوصول PIN",
+      "accessPinPlaceholder": "أدخل رمز PIN من 4 إلى 6 أرقام",
+      "accessPinHelper": "تتم المصادقة عبر وكيل Next.js BFF من نفس الأصل (/api/auth/verify).",
+      "unlockWorkspace": "فتح مساحة العمل",
+      "setupAlertTitle": "إعداد رمز PIN الأولي",
+      "setupAlertMessage": "لم يتم تهيئة رمز PIN على الخادم الخلفي بعد. عيّن رمز PIN من 4 إلى 6 أرقام للمتابعة.",
+      "newPinLabel": "رمز PIN جديد",
+      "newPinPlaceholder": "4-6 أرقام",
+      "confirmPinLabel": "تأكيد رمز PIN",
+      "confirmPinPlaceholder": "أعد إدخال رمز PIN",
+      "configurePin": "تهيئة رمز PIN",
+      "pinConfiguredToast": "تمت تهيئة رمز PIN. سجّل الدخول بالرمز الجديد.",
+      "checkingBackend": "جارٍ التحقق من حالة مصادقة الخادم الخلفي...",
+      "backendUnavailableTitle": "فحص الخادم الخلفي غير متاح",
+      "backendUnavailableFallback": "تعذر الوصول إلى /api/auth/check-pin. لا يزال بإمكانك إعادة المحاولة أو إرسال رمز PIN.",
+      "retryBackendCheck": "إعادة فحص الخادم الخلفي",
+      "cookiesNotice": "تتم إدارة ملفات تعريف الارتباط حصريًا كملفات HttpOnly عبر وكيل Next.js BFF."
+    }
+  },
+  "dashboard": {
+    "overviewTitle": "نظرة عامة على مساحة العمل",
+    "signedInAsProxy": "تم تسجيل الدخول باسم {name} عبر وكيل Next.js BFF من نفس الأصل.",
+    "signedInAsSessionProxy": "تم تسجيل الدخول باسم {name} عبر وكيل جلسة BFF.",
+    "backendConnected": "الخادم الخلفي متصل",
+    "backendCheckPending": "فحص الخادم الخلفي قيد الانتظار",
+    "refreshStatus": "تحديث الحالة",
+    "backendHealthUnavailableTitle": "حالة الخادم الخلفي غير متاحة",
+    "backendHealthUnavailableMessage": "تأكد من تشغيل nest-js-boilerplate وتكوين BACKEND_API_URL.",
+    "sessionAuthLabel": "مصادقة الجلسة",
+    "sessionAuthHelper": "تم التحقق عبر ملف تعريف الارتباط HttpOnly و /api/v1/auth/me",
+    "mongoStatusLabel": "حالة MongoDB",
+    "mongoStatusHelper": "تم الفحص عبر /api/proxy/health/readiness",
+    "redisCacheLabel": "ذاكرة التخزين المؤقت Redis",
+    "redisCacheHelper": "خدمة بنية تحتية اختيارية",
+    "userIdLabel": "معرّف المستخدم",
+    "emailLabel": "البريد الإلكتروني",
+    "rolesLabel": "الأدوار",
+    "permissionsLabel": "الصلاحيات",
+    "permissionsGranted": "تم منح {count}",
+    "rbacExampleTitle": "مثال RBAC",
+    "rbacExampleMessage": "يرى المستخدمون الذين لديهم صلاحية users.read القدرات الإدارية هنا.",
+    "rbacVerifiedTitle": "تم التحقق من RBAC",
+    "rbacVerifiedMessage": "يمتلك حسابك صلاحية users.read ويمكنه إضافة وحدات ميزات تستهلك /api/proxy/users و /api/proxy/roles ونقاط نهاية مخصصة.",
+    "settings": {
+      "loadErrorTitle": "تعذر تحميل إعدادات مساحة العمل",
+      "emptyTitle": "لم يتم تهيئة إعدادات مساحة العمل",
+      "emptyDescription": "قم بتكوين رمز PIN والإعدادات على الخادم الخلفي لملء مساحة العمل.",
+      "protectedBadge": "SSR محمي + RTK Query",
+      "weightUnitLabel": "وحدة الوزن",
+      "billingCycleLabel": "دورة الفوترة",
+      "autoLockLabel": "مهلة القفل التلقائي",
+      "autoLockValue": "{minutes} دقيقة",
+      "autoLockHelper": "مدة القفل عند الخمول",
+      "backupPathLabel": "مسار النسخ الاحتياطي",
+      "fallbackRateLabel": "السعر الاحتياطي",
+      "shopNameLabel": "اسم المتجر",
+      "gstinLabel": "GSTIN",
+      "operationalPrefsTitle": "التفضيلات التشغيلية",
+      "operationalPrefsDescription": "يتم إرسال التحديثات عبر /api/proxy/settings/* مع حماية CSRF وإبطال وسوم RTK Query.",
+      "saveFallbackRate": "حفظ السعر الاحتياطي",
+      "settlementCycleLabel": "دورة التسوية",
+      "litersLabel": "لتر (L)",
+      "kilogramsLabel": "كيلوغرام (kg)",
+      "monthlyLabel": "شهري",
+      "monthlyCycleLabel": "دورة شهرية",
+      "tenDayLabel": "10 أيام",
+      "tenDayCycleLabel": "دورة 10 أيام",
+      "weightUnitUpdatedToast": "تم تحديث وحدة الوزن.",
+      "settlementCycleUpdatedToast": "تم تحديث دورة التسوية.",
+      "fallbackRateUpdatedToast": "تم تحديث السعر الاحتياطي.",
+      "autoLockUpdatedToast": "تم تحديث مهلة القفل التلقائي."
+    }
+  },
+  "errors": {
+    "appErrorTitle": "خطأ في التطبيق",
+    "appErrorMessage": "حدث خطأ غير متوقع أثناء العرض. يمكنك إعادة تحميل هذا العرض بأمان.",
+    "somethingWentWrong": "حدث خطأ ما",
+    "notFoundTitle": "الصفحة غير موجودة",
+    "notFoundDescription": "الصفحة التي طلبتها غير موجودة أو ربما تم نقلها.",
+    "criticalTitle": "خطأ حرج في التطبيق",
+    "criticalMessage": "واجه التطبيق خطأً غير متوقع. يرجى إعادة المحاولة."
+  },
+  "validation": {
+    "pinDigits": "يجب أن يتكون رمز PIN من 4 إلى 6 أرقام",
+    "pinsMismatch": "رمزا PIN غير متطابقين",
+    "emailInvalid": "أدخل عنوان بريد إلكتروني صالحًا",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "passwordMin": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+    "nameMin": "يجب أن يتكون الاسم من حرفين على الأقل",
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+    "resetTokenInvalid": "رمز إعادة التعيين غير صالح"
+  }
+}

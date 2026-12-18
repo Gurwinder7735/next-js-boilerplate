@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "description": "Reusable production-grade Next.js App Router frontend foundation.",
+    "homeTitle": "Home",
+    "loginTitle": "Sign In",
+    "registerTitle": "Create Account",
+    "forgotPasswordTitle": "Recover Access",
+    "dashboardTitle": "Dashboard"
+  },
+  "common": {
+    "language": "Language",
+    "switchLanguage": "Change language",
+    "openNavMenu": "Open navigation menu",
+    "switchToDarkMode": "Switch to dark mode",
+    "switchToLightMode": "Switch to light mode",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "goHome": "Go Home",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "save": "Save",
+    "notProvided": "Not provided",
+    "notConfigured": "Not configured",
+    "noneAssigned": "None assigned",
+    "noneGranted": "None granted",
+    "unknown": "unknown",
+    "disabled": "Disabled",
+    "correlationId": "Correlation ID: {id}"
+  },
+  "nav": {
+    "workspaceSection": "Workspace",
+    "dashboard": "Dashboard"
+  },
+  "home": {
+    "badge": "Next.js App Router + RTK Query + BFF Proxy",
+    "headline": "{appName} Boilerplate",
+    "lead": "Production-ready frontend foundation featuring same-origin BFF authentication, centralized RTK Query reauth, strict TypeScript, localization, and @workspace/ui-components.",
+    "signInCta": "Sign In",
+    "openDashboardCta": "Open Dashboard",
+    "cards": {
+      "security": {
+        "subtitle": "Security",
+        "title": "Next.js BFF Proxy",
+        "description": "Browser requests never call upstream APIs directly. HttpOnly cookies, CSRF checks, and correlation IDs are handled server-side."
+      },
+      "state": {
+        "subtitle": "State",
+        "title": "Redux Toolkit & RTK Query",
+        "description": "Per-request store creation, centralized endpoint constants, and mutex-protected 401 token refresh."
+      },
+      "designSystem": {
+        "subtitle": "Design System",
+        "title": "@workspace/ui-components",
+        "description": "All UI primitives, layouts, tables, forms, and feedback states come directly from the shared component package."
+      }
+    }
+  },
+  "auth": {
+    "portalLabel": "Workspace Portal",
+    "portalDescription": "Structured workflows, role-based access, and resilient end-to-end operations.",
+    "securityTitle": "Production Security Baseline",
+    "securityDescription": "Same-origin session proxy, CSRF protection, and unified auditability out of the box.",
+    "signedOutInOtherTab": "Signed out in another tab.",
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Sign in with your email and password to access the workspace.",
+      "createAccountLink": "Create account",
+      "forgotPasswordLink": "Forgot password?",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign In",
+      "successToast": "Signed in successfully.",
+      "failedTitle": "Authentication Failed"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Register a new workspace account via /api/auth/register.",
+      "backToSignIn": "Back to Sign In",
+      "fullNameLabel": "Full Name",
+      "emailLabel": "Email Address",
+      "passwordLabel": "Password",
+      "confirmPasswordLabel": "Confirm Password",
+      "submit": "Create Account",
+      "successToast": "Account registered."
+    },
+    "forgotPassword": {
+      "title": "Recover Access",
+      "subtitle": "Password recovery template wired to /api/auth/forgot-password.",
+      "backToSignIn": "Back to Sign In",
+      "accountEmailLabel": "Account Email",
+      "submit": "Send Reset Link",
+      "successToast": "Reset instructions requested.",
+      "successAlert": "If an account matches that email, recovery instructions have been sent."
+    },
+    "pin": {
+      "accessPinLabel": "Access PIN",
+      "accessPinPlaceholder": "Enter 4-6 digit PIN",
+      "accessPinHelper": "Authenticated via same-origin Next.js BFF proxy (/api/auth/verify).",
+      "unlockWorkspace": "Unlock Workspace",
+      "setupAlertTitle": "Initial PIN Setup",
+      "setupAlertMessage": "No access PIN is configured on the backend yet. Set a 4-6 digit PIN to continue.",
+      "newPinLabel": "New PIN",
+      "newPinPlaceholder": "4-6 digits",
+      "confirmPinLabel": "Confirm PIN",
+      "confirmPinPlaceholder": "Re-enter PIN",
+      "configurePin": "Configure PIN",
+      "pinConfiguredToast": "PIN configured. Sign in with your new PIN.",
+      "checkingBackend": "Checking backend authentication state...",
+      "backendUnavailableTitle": "Backend Check Unavailable",
+      "backendUnavailableFallback": "Unable to reach /api/auth/check-pin. You can still retry or submit your PIN.",
+      "retryBackendCheck": "Retry Backend Check",
+      "cookiesNotice": "Cookies are managed exclusively as HttpOnly cookies via the Next.js BFF proxy."
+    }
+  },
+  "dashboard": {
+    "overviewTitle": "Workspace Overview",
+    "signedInAsProxy": "Signed in as {name} via same-origin Next.js BFF proxy.",
+    "signedInAsSessionProxy": "Signed in as {name} via BFF session proxy.",
+    "backendConnected": "Backend Connected",
+    "backendCheckPending": "Backend Check Pending",
+    "refreshStatus": "Refresh Status",
+    "backendHealthUnavailableTitle": "Backend Health Unavailable",
+    "backendHealthUnavailableMessage": "Ensure nest-js-boilerplate is running and BACKEND_API_URL is configured.",
+    "sessionAuthLabel": "Session Auth",
+    "sessionAuthHelper": "Verified via HttpOnly cookie + /api/v1/auth/me",
+    "mongoStatusLabel": "MongoDB Status",
+    "mongoStatusHelper": "Checked via /api/proxy/health/readiness",
+    "redisCacheLabel": "Redis Cache",
+    "redisCacheHelper": "Optional infrastructure service",
+    "userIdLabel": "User ID",
+    "emailLabel": "Email",
+    "rolesLabel": "Roles",
+    "permissionsLabel": "Permissions",
+    "permissionsGranted": "{count} granted",
+    "rbacExampleTitle": "RBAC Example",
+    "rbacExampleMessage": "Users with the users.read permission see administrative capabilities here.",
+    "rbacVerifiedTitle": "RBAC Verified",
+    "rbacVerifiedMessage": "Your account holds users.read permission and can inject feature modules consuming /api/proxy/users, /api/proxy/roles, and custom backend endpoints.",
+    "settings": {
+      "loadErrorTitle": "Could not load workspace settings",
+      "emptyTitle": "No workspace settings initialized",
+      "emptyDescription": "Configure your backend PIN and settings to populate the workspace.",
+      "protectedBadge": "Protected SSR + RTK Query",
+      "weightUnitLabel": "Weight Unit",
+      "billingCycleLabel": "Billing Cycle",
+      "autoLockLabel": "Auto-Lock Timeout",
+      "autoLockValue": "{minutes} min",
+      "autoLockHelper": "Inactivity lock duration",
+      "backupPathLabel": "Backup Path",
+      "fallbackRateLabel": "Fallback Rate",
+      "shopNameLabel": "Shop Name",
+      "gstinLabel": "GSTIN",
+      "operationalPrefsTitle": "Operational Preferences",
+      "operationalPrefsDescription": "Updates are dispatched through /api/proxy/settings/* with CSRF protection and RTK Query tag invalidation.",
+      "saveFallbackRate": "Save Fallback Rate",
+      "settlementCycleLabel": "Settlement Cycle",
+      "litersLabel": "Liters (L)",
+      "kilogramsLabel": "Kilograms (kg)",
+      "monthlyLabel": "Monthly",
+      "monthlyCycleLabel": "Monthly Cycle",
+      "tenDayLabel": "10-Day",
+      "tenDayCycleLabel": "10-Day Cycle",
+      "weightUnitUpdatedToast": "Weight unit updated.",
+      "settlementCycleUpdatedToast": "Settlement cycle updated.",
+      "fallbackRateUpdatedToast": "Fallback rate updated.",
+      "autoLockUpdatedToast": "Auto-lock timeout updated."
+    }
+  },
+  "errors": {
+    "appErrorTitle": "Application Error",
+    "appErrorMessage": "An unexpected rendering error occurred. You can reload this view safely.",
+    "somethingWentWrong": "Something went wrong",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you requested does not exist or may have been moved.",
+    "criticalTitle": "Critical Application Error",
+    "criticalMessage": "The application encountered an unexpected error. Please retry."
+  },
+  "validation": {
+    "pinDigits": "PIN must be 4-6 digits",
+    "pinsMismatch": "PINs do not match",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters",
+    "nameMin": "Name must be at least 2 characters",
+    "passwordsMismatch": "Passwords do not match",
+    "resetTokenInvalid": "Reset token is invalid"
+  }
+}

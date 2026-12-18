@@ -1,21 +1,24 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { Alert, Button, Input, PasswordInput, Stack, useToast } from "@workspace/ui-components";
 import { APP_CONFIG } from "@/config";
+import { useI18n } from "@/i18n";
 import { extractFieldValidationErrors, getUserFriendlyErrorMessage } from "@/lib/errors";
 import { useRegisterWithCredentialsMutation } from "../../api/auth.api";
-import { registerSchema, type RegisterFormValues } from "../../schemas/auth.schemas";
+import { createRegisterSchema, type RegisterFormValues } from "../../schemas/auth.schemas";
 import type { RegisterFormProps } from "./RegisterForm.types";
 
 export function RegisterForm({ onSuccess }: RegisterFormProps) {
   const router = useRouter();
   const toast = useToast();
+  const { t, localizeHref } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const [registerUser, { isLoading }] = useRegisterWithCredentialsMutation();
+  const schema = useMemo(() => createRegisterSchema(t), [t]);
 
   const {
     control,
@@ -23,7 +26,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
     setError,
     formState: { errors },
   } = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
 
@@ -31,9 +34,9 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
     setServerError(null);
     try {
       await registerUser(values).unwrap();
-      toast.success("Account registered.");
+      toast.success(t("auth.register.successToast"));
       onSuccess?.();
-      router.replace(APP_CONFIG.defaultRedirectAfterLogin);
+      router.replace(localizeHref(APP_CONFIG.defaultRedirectAfterLogin));
     } catch (err) {
       const fieldErrors = extractFieldValidationErrors(err);
       if (fieldErrors.email) setError("email", { message: fieldErrors.email });
@@ -53,7 +56,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           control={control}
           render={({ field }) => (
             <Input
-              label="Full Name"
+              label={t("auth.register.fullNameLabel")}
               name={field.name}
               value={field.value}
               onChange={field.onChange}
@@ -68,7 +71,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           control={control}
           render={({ field }) => (
             <Input
-              label="Email Address"
+              label={t("auth.register.emailLabel")}
               name={field.name}
               type="email"
               value={field.value}
@@ -84,7 +87,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="Password"
+              label={t("auth.register.passwordLabel")}
               name={field.name}
               value={field.value}
               onChange={field.onChange}
@@ -99,7 +102,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="Confirm Password"
+              label={t("auth.register.confirmPasswordLabel")}
               name={field.name}
               value={field.value}
               onChange={field.onChange}
@@ -111,7 +114,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         />
 
         <Button type="submit" variant="primary" fullWidth loading={isLoading}>
-          Create Account
+          {t("auth.register.submit")}
         </Button>
       </Stack>
     </form>

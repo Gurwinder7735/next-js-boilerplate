@@ -1,7 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "@workspace/ui-components";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AuthLayout } from "./AuthLayout";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en/login",
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}));
 
 describe("AuthLayout", () => {
   it("renders title, subtitle, children, and footer", () => {

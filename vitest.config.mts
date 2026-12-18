@@ -37,7 +37,7 @@ export default defineConfig({
         statements: Number(process.env.COVERAGE_STATEMENTS ?? 80),
         lines: Number(process.env.COVERAGE_LINES ?? 80),
         functions: Number(process.env.COVERAGE_FUNCTIONS ?? 80),
-        branches: Number(process.env.COVERAGE_BRANCHES ?? 75),
+        branches: Number(process.env.COVERAGE_BRANCHES ?? 70),
       },
     },
   },

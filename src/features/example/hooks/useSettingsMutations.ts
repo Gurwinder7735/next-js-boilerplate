@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { useToast } from "@workspace/ui-components";
+import { useTranslations } from "@/i18n";
 import { getUserFriendlyErrorMessage } from "@/lib/errors";
 import {
   useUpdateAutoLockMutation,
@@ -13,6 +14,7 @@ import type { CycleType, WeightUnit } from "../types/settings.types";
 
 export function useSettingsMutations() {
   const toast = useToast();
+  const t = useTranslations();
   const [updateWeightUnit, weightState] = useUpdateWeightUnitMutation();
   const [updateCycleType, cycleState] = useUpdateCycleTypeMutation();
   const [updateFallbackRate, rateState] = useUpdateFallbackRateMutation();
@@ -22,48 +24,48 @@ export function useSettingsMutations() {
     async (unit: WeightUnit) => {
       try {
         await updateWeightUnit({ unit }).unwrap();
-        toast.success("Weight unit updated.");
+        toast.success(t("dashboard.settings.weightUnitUpdatedToast"));
       } catch (err) {
         toast.error(getUserFriendlyErrorMessage(err));
       }
     },
-    [toast, updateWeightUnit],
+    [t, toast, updateWeightUnit],
   );
 
   const saveCycleType = useCallback(
     async (type: CycleType) => {
       try {
         await updateCycleType({ type }).unwrap();
-        toast.success("Settlement cycle updated.");
+        toast.success(t("dashboard.settings.settlementCycleUpdatedToast"));
       } catch (err) {
         toast.error(getUserFriendlyErrorMessage(err));
       }
     },
-    [toast, updateCycleType],
+    [t, toast, updateCycleType],
   );
 
   const saveFallbackRate = useCallback(
     async (rate: number) => {
       try {
         await updateFallbackRate({ rate }).unwrap();
-        toast.success("Fallback rate updated.");
+        toast.success(t("dashboard.settings.fallbackRateUpdatedToast"));
       } catch (err) {
         toast.error(getUserFriendlyErrorMessage(err));
       }
     },
-    [toast, updateFallbackRate],
+    [t, toast, updateFallbackRate],
   );
 
   const saveAutoLock = useCallback(
     async (minutes: number) => {
       try {
         await updateAutoLock({ minutes }).unwrap();
-        toast.success("Auto-lock timeout updated.");
+        toast.success(t("dashboard.settings.autoLockUpdatedToast"));
       } catch (err) {
         toast.error(getUserFriendlyErrorMessage(err));
       }
     },
-    [toast, updateAutoLock],
+    [t, toast, updateAutoLock],
   );
 
   return {

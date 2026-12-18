@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "description": "Base frontend reutilizable de nivel de producción con Next.js App Router.",
+    "homeTitle": "Inicio",
+    "loginTitle": "Iniciar sesión",
+    "registerTitle": "Crear cuenta",
+    "forgotPasswordTitle": "Recuperar acceso",
+    "dashboardTitle": "Panel"
+  },
+  "common": {
+    "language": "Idioma",
+    "switchLanguage": "Cambiar idioma",
+    "openNavMenu": "Abrir menú de navegación",
+    "switchToDarkMode": "Cambiar a modo oscuro",
+    "switchToLightMode": "Cambiar a modo claro",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "goHome": "Ir al inicio",
+    "refresh": "Actualizar",
+    "retry": "Reintentar",
+    "save": "Guardar",
+    "notProvided": "No proporcionado",
+    "notConfigured": "No configurado",
+    "noneAssigned": "Ninguno asignado",
+    "noneGranted": "Ninguno otorgado",
+    "unknown": "desconocido",
+    "disabled": "Deshabilitado",
+    "correlationId": "ID de correlación: {id}"
+  },
+  "nav": {
+    "workspaceSection": "Espacio de trabajo",
+    "dashboard": "Panel"
+  },
+  "home": {
+    "badge": "Next.js App Router + RTK Query + Proxy BFF",
+    "headline": "Plantilla {appName}",
+    "lead": "Base frontend lista para producción con autenticación BFF de mismo origen, reautenticación centralizada con RTK Query, TypeScript estricto, localización y @workspace/ui-components.",
+    "signInCta": "Iniciar sesión",
+    "openDashboardCta": "Abrir panel",
+    "cards": {
+      "security": {
+        "subtitle": "Seguridad",
+        "title": "Proxy BFF de Next.js",
+        "description": "Las solicitudes del navegador nunca llaman directamente a las API externas. Las cookies HttpOnly, las comprobaciones CSRF y los ID de correlación se gestionan en el servidor."
+      },
+      "state": {
+        "subtitle": "Estado",
+        "title": "Redux Toolkit y RTK Query",
+        "description": "Creación de store por solicitud, constantes de endpoints centralizadas y renovación de tokens 401 protegida por mutex."
+      },
+      "designSystem": {
+        "subtitle": "Sistema de diseño",
+        "title": "@workspace/ui-components",
+        "description": "Todos los componentes base, diseños, tablas, formularios y estados de retroalimentación provienen directamente del paquete compartido."
+      }
+    }
+  },
+  "auth": {
+    "portalLabel": "Portal del espacio de trabajo",
+    "portalDescription": "Flujos estructurados, acceso basado en roles y operaciones resilientes de extremo a extremo.",
+    "securityTitle": "Línea base de seguridad en producción",
+    "securityDescription": "Proxy de sesión de mismo origen, protección CSRF y auditabilidad unificada listas para usar.",
+    "signedOutInOtherTab": "Sesión cerrada en otra pestaña.",
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Inicia sesión con tu correo y contraseña para acceder al espacio de trabajo.",
+      "createAccountLink": "Crear cuenta",
+      "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Ingresa tu contraseña",
+      "submit": "Iniciar sesión",
+      "successToast": "Sesión iniciada correctamente.",
+      "failedTitle": "Error de autenticación"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Registra una nueva cuenta de espacio de trabajo mediante /api/auth/register.",
+      "backToSignIn": "Volver a iniciar sesión",
+      "fullNameLabel": "Nombre completo",
+      "emailLabel": "Correo electrónico",
+      "passwordLabel": "Contraseña",
+      "confirmPasswordLabel": "Confirmar contraseña",
+      "submit": "Crear cuenta",
+      "successToast": "Cuenta registrada."
+    },
+    "forgotPassword": {
+      "title": "Recuperar acceso",
+      "subtitle": "Plantilla de recuperación de contraseña conectada a /api/auth/forgot-password.",
+      "backToSignIn": "Volver a iniciar sesión",
+      "accountEmailLabel": "Correo de la cuenta",
+      "submit": "Enviar enlace de restablecimiento",
+      "successToast": "Instrucciones de restablecimiento solicitadas.",
+      "successAlert": "Si existe una cuenta con ese correo, se han enviado las instrucciones de recuperación."
+    },
+    "pin": {
+      "accessPinLabel": "PIN de acceso",
+      "accessPinPlaceholder": "Ingresa un PIN de 4 a 6 dígitos",
+      "accessPinHelper": "Autenticado mediante el proxy BFF de mismo origen de Next.js (/api/auth/verify).",
+      "unlockWorkspace": "Desbloquear espacio de trabajo",
+      "setupAlertTitle": "Configuración inicial de PIN",
+      "setupAlertMessage": "Aún no hay un PIN de acceso configurado en el backend. Configura un PIN de 4 a 6 dígitos para continuar.",
+      "newPinLabel": "Nuevo PIN",
+      "newPinPlaceholder": "4 a 6 dígitos",
+      "confirmPinLabel": "Confirmar PIN",
+      "confirmPinPlaceholder": "Vuelve a ingresar el PIN",
+      "configurePin": "Configurar PIN",
+      "pinConfiguredToast": "PIN configurado. Inicia sesión con tu nuevo PIN.",
+      "checkingBackend": "Verificando el estado de autenticación del backend...",
+      "backendUnavailableTitle": "Comprobación del backend no disponible",
+      "backendUnavailableFallback": "No se pudo conectar con /api/auth/check-pin. Aún puedes reintentar o enviar tu PIN.",
+      "retryBackendCheck": "Reintentar comprobación",
+      "cookiesNotice": "Las cookies se gestionan exclusivamente como cookies HttpOnly a través del proxy BFF de Next.js."
+    }
+  },
+  "dashboard": {
+    "overviewTitle": "Resumen del espacio de trabajo",
+    "signedInAsProxy": "Sesión iniciada como {name} mediante el proxy BFF de mismo origen de Next.js.",
+    "signedInAsSessionProxy": "Sesión iniciada como {name} mediante el proxy de sesión BFF.",
+    "backendConnected": "Backend conectado",
+    "backendCheckPending": "Comprobación del backend pendiente",
+    "refreshStatus": "Actualizar estado",
+    "backendHealthUnavailableTitle": "Estado del backend no disponible",
+    "backendHealthUnavailableMessage": "Asegúrate de que nest-js-boilerplate esté en ejecución y BACKEND_API_URL esté configurado.",
+    "sessionAuthLabel": "Autenticación de sesión",
+    "sessionAuthHelper": "Verificado mediante cookie HttpOnly + /api/v1/auth/me",
+    "mongoStatusLabel": "Estado de MongoDB",
+    "mongoStatusHelper": "Comprobado mediante /api/proxy/health/readiness",
+    "redisCacheLabel": "Caché Redis",
+    "redisCacheHelper": "Servicio de infraestructura opcional",
+    "userIdLabel": "ID de usuario",
+    "emailLabel": "Correo electrónico",
+    "rolesLabel": "Roles",
+    "permissionsLabel": "Permisos",
+    "permissionsGranted": "{count} otorgados",
+    "rbacExampleTitle": "Ejemplo de RBAC",
+    "rbacExampleMessage": "Los usuarios con el permiso users.read ven capacidades administrativas aquí.",
+    "rbacVerifiedTitle": "RBAC verificado",
+    "rbacVerifiedMessage": "Tu cuenta tiene el permiso users.read y puede inyectar módulos que consumen /api/proxy/users, /api/proxy/roles y endpoints personalizados.",
+    "settings": {
+      "loadErrorTitle": "No se pudieron cargar las preferencias del espacio de trabajo",
+      "emptyTitle": "No hay preferencias inicializadas",
+      "emptyDescription": "Configura tu PIN y preferencias en el backend para poblar el espacio de trabajo.",
+      "protectedBadge": "SSR protegido + RTK Query",
+      "weightUnitLabel": "Unidad de peso",
+      "billingCycleLabel": "Ciclo de facturación",
+      "autoLockLabel": "Tiempo de bloqueo automático",
+      "autoLockValue": "{minutes} min",
+      "autoLockHelper": "Duración de bloqueo por inactividad",
+      "backupPathLabel": "Ruta de respaldo",
+      "fallbackRateLabel": "Tarifa de respaldo",
+      "shopNameLabel": "Nombre de la tienda",
+      "gstinLabel": "GSTIN",
+      "operationalPrefsTitle": "Preferencias operativas",
+      "operationalPrefsDescription": "Las actualizaciones se envían a través de /api/proxy/settings/* con protección CSRF e invalidación de etiquetas RTK Query.",
+      "saveFallbackRate": "Guardar tarifa de respaldo",
+      "settlementCycleLabel": "Ciclo de liquidación",
+      "litersLabel": "Litros (L)",
+      "kilogramsLabel": "Kilogramos (kg)",
+      "monthlyLabel": "Mensual",
+      "monthlyCycleLabel": "Ciclo mensual",
+      "tenDayLabel": "10 días",
+      "tenDayCycleLabel": "Ciclo de 10 días",
+      "weightUnitUpdatedToast": "Unidad de peso actualizada.",
+      "settlementCycleUpdatedToast": "Ciclo de liquidación actualizado.",
+      "fallbackRateUpdatedToast": "Tarifa de respaldo actualizada.",
+      "autoLockUpdatedToast": "Tiempo de bloqueo automático actualizado."
+    }
+  },
+  "errors": {
+    "appErrorTitle": "Error de la aplicación",
+    "appErrorMessage": "Ocurrió un error inesperado al renderizar. Puedes recargar esta vista de forma segura.",
+    "somethingWentWrong": "Algo salió mal",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundDescription": "La página solicitada no existe o pudo haberse movido.",
+    "criticalTitle": "Error crítico de la aplicación",
+    "criticalMessage": "La aplicación encontró un error inesperado. Por favor, inténtalo de nuevo."
+  },
+  "validation": {
+    "pinDigits": "El PIN debe tener entre 4 y 6 dígitos",
+    "pinsMismatch": "Los PIN no coinciden",
+    "emailInvalid": "Ingresa una dirección de correo válida",
+    "passwordRequired": "La contraseña es obligatoria",
+    "passwordMin": "La contraseña debe tener al menos 8 caracteres",
+    "nameMin": "El nombre debe tener al menos 2 caracteres",
+    "passwordsMismatch": "Las contraseñas no coinciden",
+    "resetTokenInvalid": "El token de restablecimiento no es válido"
+  }
+}

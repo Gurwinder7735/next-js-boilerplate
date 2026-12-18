@@ -68,6 +68,6 @@ describe("auth hooks", () => {
     await act(async () => {
       await authRes.current.logout();
     });
-    expect(replaceMock).toHaveBeenCalledWith("/login");
+    expect(replaceMock).toHaveBeenCalledWith("/en/login");
   });
 });

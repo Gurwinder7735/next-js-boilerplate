@@ -4,12 +4,15 @@ export const HTTP_HEADERS = {
   ADMIN_CONFIRM: "x-admin-confirm",
   CONTENT_TYPE: "content-type",
   ACCEPT: "accept",
+  ACCEPT_LANGUAGE: "accept-language",
+  LOCALE: "x-locale",
 } as const;
 
 export const SAFE_FORWARD_REQUEST_HEADERS: readonly string[] = [
   "cookie",
   "content-type",
   "accept",
+  "accept-language",
   "x-correlation-id",
   "x-admin-confirm",
 ];

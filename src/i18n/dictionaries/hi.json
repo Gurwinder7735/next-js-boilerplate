@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "description": "प्रोडक्शन-स्तरीय Next.js App Router फ्रंटएंड आधार।",
+    "homeTitle": "होम",
+    "loginTitle": "साइन इन",
+    "registerTitle": "खाता बनाएँ",
+    "forgotPasswordTitle": "पहुँच पुनर्प्राप्त करें",
+    "dashboardTitle": "डैशबोर्ड"
+  },
+  "common": {
+    "language": "भाषा",
+    "switchLanguage": "भाषा बदलें",
+    "openNavMenu": "नेविगेशन मेनू खोलें",
+    "switchToDarkMode": "डार्क मोड पर स्विच करें",
+    "switchToLightMode": "लाइट मोड पर स्विच करें",
+    "signIn": "साइन इन",
+    "signOut": "साइन आउट",
+    "goHome": "होम पर जाएँ",
+    "refresh": "रीफ़्रेश करें",
+    "retry": "पुनः प्रयास करें",
+    "save": "सहेजें",
+    "notProvided": "उपलब्ध नहीं",
+    "notConfigured": "कॉन्फ़िगर नहीं है",
+    "noneAssigned": "कोई असाइन नहीं",
+    "noneGranted": "कोई अनुमति नहीं",
+    "unknown": "अज्ञात",
+    "disabled": "अक्षम",
+    "correlationId": "सहसंबंध आईडी: {id}"
+  },
+  "nav": {
+    "workspaceSection": "कार्यक्षेत्र",
+    "dashboard": "डैशबोर्ड"
+  },
+  "home": {
+    "badge": "Next.js App Router + RTK Query + BFF Proxy",
+    "headline": "{appName} बॉयलरप्लेट",
+    "lead": "समान-मूल BFF प्रमाणीकरण, केंद्रीकृत RTK Query पुनः-प्रमाणीकरण, सख्त TypeScript, स्थानीयकरण और @workspace/ui-components के साथ प्रोडक्शन-रेडी फ्रंटएंड आधार।",
+    "signInCta": "साइन इन",
+    "openDashboardCta": "डैशबोर्ड खोलें",
+    "cards": {
+      "security": {
+        "subtitle": "सुरक्षा",
+        "title": "Next.js BFF प्रॉक्सी",
+        "description": "ब्राउज़र अनुरोध सीधे अपस्ट्रीम API को कॉल नहीं करते। HttpOnly कुकीज़, CSRF जाँच और सहसंबंध आईडी सर्वर-साइड पर संभाले जाते हैं।"
+      },
+      "state": {
+        "subtitle": "स्टेट",
+        "title": "Redux Toolkit और RTK Query",
+        "description": "प्रति-अनुरोध स्टोर निर्माण, केंद्रीकृत एंडपॉइंट स्थिरांक और म्यूटेक्स-संरक्षित 401 टोकन रीफ़्रेश।"
+      },
+      "designSystem": {
+        "subtitle": "डिज़ाइन सिस्टम",
+        "title": "@workspace/ui-components",
+        "description": "सभी UI प्रिमिटिव, लेआउट, टेबल, फ़ॉर्म और फ़ीडबैक स्टेट्स सीधे साझा कॉम्पोनेंट पैकेज से आते हैं।"
+      }
+    }
+  },
+  "auth": {
+    "portalLabel": "कार्यक्षेत्र पोर्टल",
+    "portalDescription": "संरचित वर्कफ़्लो, भूमिका-आधारित पहुँच और लचीले एंड-टू-एंड संचालन।",
+    "securityTitle": "प्रोडक्शन सुरक्षा आधार",
+    "securityDescription": "समान-मूल सत्र प्रॉक्सी, CSRF सुरक्षा और एकीकृत ऑडिटेबिलिटी आउट ऑफ़ द बॉक्स।",
+    "signedOutInOtherTab": "अन्य टैब में साइन आउट किया गया।",
+    "login": {
+      "title": "साइन इन",
+      "subtitle": "कार्यक्षेत्र तक पहुँचने के लिए अपने ईमेल और पासवर्ड से साइन इन करें।",
+      "createAccountLink": "खाता बनाएँ",
+      "forgotPasswordLink": "पासवर्ड भूल गए?",
+      "emailLabel": "ईमेल पता",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "पासवर्ड",
+      "passwordPlaceholder": "अपना पासवर्ड दर्ज करें",
+      "submit": "साइन इन",
+      "successToast": "सफलतापूर्वक साइन इन हो गया।",
+      "failedTitle": "प्रमाणीकरण विफल"
+    },
+    "register": {
+      "title": "खाता बनाएँ",
+      "subtitle": "/api/auth/register के माध्यम से नया कार्यक्षेत्र खाता पंजीकृत करें।",
+      "backToSignIn": "साइन इन पर वापस जाएँ",
+      "fullNameLabel": "पूरा नाम",
+      "emailLabel": "ईमेल पता",
+      "passwordLabel": "पासवर्ड",
+      "confirmPasswordLabel": "पासवर्ड की पुष्टि करें",
+      "submit": "खाता बनाएँ",
+      "successToast": "खाता पंजीकृत हो गया।"
+    },
+    "forgotPassword": {
+      "title": "पहुँच पुनर्प्राप्त करें",
+      "subtitle": "/api/auth/forgot-password से जुड़ा पासवर्ड पुनर्प्राप्ति टेम्पलेट।",
+      "backToSignIn": "साइन इन पर वापस जाएँ",
+      "accountEmailLabel": "खाता ईमेल",
+      "submit": "रीसेट लिंक भेजें",
+      "successToast": "रीसेट निर्देश अनुरोधित किए गए।",
+      "successAlert": "यदि कोई खाता उस ईमेल से मेल खाता है, तो पुनर्प्राप्ति निर्देश भेज दिए गए हैं।"
+    },
+    "pin": {
+      "accessPinLabel": "एक्सेस पिन",
+      "accessPinPlaceholder": "4-6 अंकों का पिन दर्ज करें",
+      "accessPinHelper": "समान-मूल Next.js BFF प्रॉक्सी (/api/auth/verify) के माध्यम से प्रमाणित।",
+      "unlockWorkspace": "कार्यक्षेत्र अनलॉक करें",
+      "setupAlertTitle": "प्रारंभिक पिन सेटअप",
+      "setupAlertMessage": "बैकएंड पर अभी तक कोई एक्सेस पिन कॉन्फ़िगर नहीं है। जारी रखने के लिए 4-6 अंकों का पिन सेट करें।",
+      "newPinLabel": "नया पिन",
+      "newPinPlaceholder": "4-6 अंक",
+      "confirmPinLabel": "पिन की पुष्टि करें",
+      "confirmPinPlaceholder": "पिन फिर से दर्ज करें",
+      "configurePin": "पिन कॉन्फ़िगर करें",
+      "pinConfiguredToast": "पिन कॉन्फ़िगर हो गया। अपने नए पिन से साइन इन करें।",
+      "checkingBackend": "बैकएंड प्रमाणीकरण स्थिति की जाँच हो रही है...",
+      "backendUnavailableTitle": "बैकएंड जाँच अनुपलब्ध",
+      "backendUnavailableFallback": "/api/auth/check-pin तक पहुँचने में असमर्थ। आप पुनः प्रयास कर सकते हैं या अपना पिन सबमिट कर सकते हैं।",
+      "retryBackendCheck": "बैकएंड जाँच पुनः करें",
+      "cookiesNotice": "कुकीज़ विशेष रूप से Next.js BFF प्रॉक्सी के माध्यम से HttpOnly कुकीज़ के रूप में प्रबंधित होती हैं।"
+    }
+  },
+  "dashboard": {
+    "overviewTitle": "कार्यक्षेत्र अवलोकन",
+    "signedInAsProxy": "{name} के रूप में समान-मूल Next.js BFF प्रॉक्सी के माध्यम से साइन इन हैं।",
+    "signedInAsSessionProxy": "{name} के रूप में BFF सत्र प्रॉक्सी के माध्यम से साइन इन हैं।",
+    "backendConnected": "बैकएंड कनेक्टेड",
+    "backendCheckPending": "बैकएंड जाँच लंबित",
+    "refreshStatus": "स्थिति रीफ़्रेश करें",
+    "backendHealthUnavailableTitle": "बैकएंड स्वास्थ्य अनुपलब्ध",
+    "backendHealthUnavailableMessage": "सुनिश्चित करें कि nest-js-boilerplate चल रहा है और BACKEND_API_URL कॉन्फ़िगर है।",
+    "sessionAuthLabel": "सत्र प्रमाणीकरण",
+    "sessionAuthHelper": "HttpOnly कुकी + /api/v1/auth/me के माध्यम से सत्यापित",
+    "mongoStatusLabel": "MongoDB स्थिति",
+    "mongoStatusHelper": "/api/proxy/health/readiness के माध्यम से जाँचा गया",
+    "redisCacheLabel": "Redis कैश",
+    "redisCacheHelper": "वैकल्पिक अवसंरचना सेवा",
+    "userIdLabel": "उपयोगकर्ता आईडी",
+    "emailLabel": "ईमेल",
+    "rolesLabel": "भूमिकाएँ",
+    "permissionsLabel": "अनुमतियाँ",
+    "permissionsGranted": "{count} प्रदान की गईं",
+    "rbacExampleTitle": "RBAC उदाहरण",
+    "rbacExampleMessage": "users.read अनुमति वाले उपयोगकर्ताओं को यहाँ प्रशासनिक क्षमताएँ दिखाई देती हैं।",
+    "rbacVerifiedTitle": "RBAC सत्यापित",
+    "rbacVerifiedMessage": "आपके खाते में users.read अनुमति है और यह /api/proxy/users, /api/proxy/roles और कस्टम बैकएंड एंडपॉइंट्स का उपयोग करने वाले फ़ीचर मॉड्यूल जोड़ सकता है।",
+    "settings": {
+      "loadErrorTitle": "कार्यक्षेत्र सेटिंग्स लोड नहीं हो सकीं",
+      "emptyTitle": "कोई कार्यक्षेत्र सेटिंग्स प्रारंभ नहीं की गई हैं",
+      "emptyDescription": "कार्यक्षेत्र भरने के लिए अपना बैकएंड पिन और सेटिंग्स कॉन्फ़िगर करें।",
+      "protectedBadge": "संरक्षित SSR + RTK Query",
+      "weightUnitLabel": "वज़न इकाई",
+      "billingCycleLabel": "बिलिंग चक्र",
+      "autoLockLabel": "ऑटो-लॉक टाइमआउट",
+      "autoLockValue": "{minutes} मिनट",
+      "autoLockHelper": "निष्क्रियता लॉक अवधि",
+      "backupPathLabel": "बैकअप पथ",
+      "fallbackRateLabel": "फ़ॉलबैक दर",
+      "shopNameLabel": "दुकान का नाम",
+      "gstinLabel": "GSTIN",
+      "operationalPrefsTitle": "परिचालन प्राथमिकताएँ",
+      "operationalPrefsDescription": "अपडेट CSRF सुरक्षा और RTK Query टैग अमान्यता के साथ /api/proxy/settings/* के माध्यम से भेजे जाते हैं।",
+      "saveFallbackRate": "फ़ॉलबैक दर सहेजें",
+      "settlementCycleLabel": "निपटान चक्र",
+      "litersLabel": "लीटर (L)",
+      "kilogramsLabel": "किलोग्राम (kg)",
+      "monthlyLabel": "मासिक",
+      "monthlyCycleLabel": "मासिक चक्र",
+      "tenDayLabel": "10-दिवसीय",
+      "tenDayCycleLabel": "10-दिवसीय चक्र",
+      "weightUnitUpdatedToast": "वज़न इकाई अपडेट की गई।",
+      "settlementCycleUpdatedToast": "निपटान चक्र अपडेट किया गया।",
+      "fallbackRateUpdatedToast": "फ़ॉलबैक दर अपडेट की गई।",
+      "autoLockUpdatedToast": "ऑटो-लॉक टाइमआउट अपडेट किया गया।"
+    }
+  },
+  "errors": {
+    "appErrorTitle": "एप्लिकेशन त्रुटि",
+    "appErrorMessage": "एक अनपेक्षित रेंडरिंग त्रुटि हुई। आप इस दृश्य को सुरक्षित रूप से पुनः लोड कर सकते हैं।",
+    "somethingWentWrong": "कुछ गलत हो गया",
+    "notFoundTitle": "पृष्ठ नहीं मिला",
+    "notFoundDescription": "आपके द्वारा अनुरोधित पृष्ठ मौजूद नहीं है या स्थानांतरित कर दिया गया है।",
+    "criticalTitle": "गंभीर एप्लिकेशन त्रुटि",
+    "criticalMessage": "एप्लिकेशन में एक अनपेक्षित त्रुटि आई। कृपया पुनः प्रयास करें।"
+  },
+  "validation": {
+    "pinDigits": "पिन 4-6 अंकों का होना चाहिए",
+    "pinsMismatch": "पिन मेल नहीं खाते",
+    "emailInvalid": "एक मान्य ईमेल पता दर्ज करें",
+    "passwordRequired": "पासवर्ड आवश्यक है",
+    "passwordMin": "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए",
+    "nameMin": "नाम कम से कम 2 अक्षरों का होना चाहिए",
+    "passwordsMismatch": "पासवर्ड मेल नहीं खाते",
+    "resetTokenInvalid": "रीसेट टोकन अमान्य है"
+  }
+}

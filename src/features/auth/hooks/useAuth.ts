@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { APP_CONFIG } from "@/config";
+import { useI18n } from "@/i18n";
 import {
   selectAuthStatus,
   selectCurrentUser,
@@ -14,6 +15,7 @@ import { useLogoutMutation } from "../api/auth.api";
 
 export function useAuth() {
   const router = useRouter();
+  const { localizeHref } = useI18n();
   const user = useAppSelector(selectCurrentUser);
   const status = useAppSelector(selectAuthStatus);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
@@ -24,8 +26,8 @@ export function useAuth() {
     await logoutMutation()
       .unwrap()
       .catch(() => undefined);
-    router.replace(APP_CONFIG.defaultRedirectAfterLogout);
-  }, [logoutMutation, router]);
+    router.replace(localizeHref(APP_CONFIG.defaultRedirectAfterLogout));
+  }, [localizeHref, logoutMutation, router]);
 
   return {
     user,

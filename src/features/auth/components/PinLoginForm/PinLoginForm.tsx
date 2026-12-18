@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import {
@@ -14,11 +14,12 @@ import {
   useToast,
 } from "@workspace/ui-components";
 import { APP_CONFIG } from "@/config";
+import { useI18n } from "@/i18n";
 import { extractFieldValidationErrors, getUserFriendlyErrorMessage } from "@/lib/errors";
 import { useCheckPinQuery, useSetupPinMutation, useVerifyPinMutation } from "../../api/auth.api";
 import {
-  setupPinSchema,
-  verifyPinSchema,
+  createSetupPinSchema,
+  createVerifyPinSchema,
   type SetupPinFormValues,
   type VerifyPinFormValues,
 } from "../../schemas/auth.schemas";
@@ -33,8 +34,10 @@ function VerifyPinView({
   onSuccessMessage: (msg: string) => void;
 }) {
   const router = useRouter();
+  const { locale, t } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const [verifyPin, { isLoading }] = useVerifyPinMutation();
+  const schema = useMemo(() => createVerifyPinSchema(t), [t]);
 
   const {
     control,
@@ -42,7 +45,7 @@ function VerifyPinView({
     setError,
     formState: { errors },
   } = useForm<VerifyPinFormValues>({
-    resolver: zodResolver(verifyPinSchema),
+    resolver: zodResolver(schema),
     defaultValues: { pin: "" },
   });
 
@@ -50,8 +53,10 @@ function VerifyPinView({
     setServerError(null);
     try {
       await verifyPin(values).unwrap();
-      onSuccessMessage("Signed in successfully.");
-      router.replace(sanitizeRedirectPath(redirectTo, APP_CONFIG.defaultRedirectAfterLogin));
+      onSuccessMessage(t("auth.login.successToast"));
+      router.replace(
+        sanitizeRedirectPath(redirectTo, APP_CONFIG.defaultRedirectAfterLogin, locale),
+      );
     } catch (err) {
       const fieldErrors = extractFieldValidationErrors(err);
       if (fieldErrors.pin) {
@@ -65,7 +70,7 @@ function VerifyPinView({
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <Stack gap="md">
         {serverError ? (
-          <Alert tone="error" title="Authentication Failed" message={serverError} />
+          <Alert tone="error" title={t("auth.login.failedTitle")} message={serverError} />
         ) : null}
 
         <Controller
@@ -73,13 +78,13 @@ function VerifyPinView({
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="Access PIN"
+              label={t("auth.pin.accessPinLabel")}
               name={field.name}
-              placeholder="Enter 4-6 digit PIN"
+              placeholder={t("auth.pin.accessPinPlaceholder")}
               value={field.value}
               onChange={field.onChange}
               error={errors.pin?.message}
-              helperText="Authenticated via same-origin Next.js BFF proxy (/api/auth/verify)."
+              helperText={t("auth.pin.accessPinHelper")}
               required
               disabled={isLoading}
             />
@@ -87,7 +92,7 @@ function VerifyPinView({
         />
 
         <Button type="submit" variant="primary" fullWidth loading={isLoading}>
-          Unlock Workspace
+          {t("auth.pin.unlockWorkspace")}
         </Button>
       </Stack>
     </form>
@@ -95,8 +100,10 @@ function VerifyPinView({
 }
 
 function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
+  const { t } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const [setupPin, { isLoading }] = useSetupPinMutation();
+  const schema = useMemo(() => createSetupPinSchema(t), [t]);
 
   const {
     control,
@@ -104,7 +111,7 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
     setError,
     formState: { errors },
   } = useForm<SetupPinFormValues>({
-    resolver: zodResolver(setupPinSchema),
+    resolver: zodResolver(schema),
     defaultValues: { pin: "", confirmPin: "" },
   });
 
@@ -126,8 +133,8 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
       <Stack gap="md">
         <Alert
           tone="info"
-          title="Initial PIN Setup"
-          message="No access PIN is configured on the backend yet. Set a 4-6 digit PIN to continue."
+          title={t("auth.pin.setupAlertTitle")}
+          message={t("auth.pin.setupAlertMessage")}
         />
         {serverError ? <Alert tone="error" message={serverError} /> : null}
 
@@ -136,9 +143,9 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="New PIN"
+              label={t("auth.pin.newPinLabel")}
               name={field.name}
-              placeholder="4-6 digits"
+              placeholder={t("auth.pin.newPinPlaceholder")}
               value={field.value}
               onChange={field.onChange}
               error={errors.pin?.message}
@@ -153,9 +160,9 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
           control={control}
           render={({ field }) => (
             <PasswordInput
-              label="Confirm PIN"
+              label={t("auth.pin.confirmPinLabel")}
               name={field.name}
-              placeholder="Re-enter PIN"
+              placeholder={t("auth.pin.confirmPinPlaceholder")}
               value={field.value}
               onChange={field.onChange}
               error={errors.confirmPin?.message}
@@ -166,7 +173,7 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
         />
 
         <Button type="submit" variant="primary" fullWidth loading={isLoading}>
-          Configure PIN
+          {t("auth.pin.configurePin")}
         </Button>
       </Stack>
     </form>
@@ -175,12 +182,13 @@ function SetupPinView({ onConfigured }: { onConfigured: () => void }) {
 
 export function PinLoginForm({ redirectTo }: PinLoginFormProps) {
   const toast = useToast();
+  const { t } = useI18n();
   const { data, isLoading, isError, error, refetch } = useCheckPinQuery();
 
   if (isLoading) {
     return (
       <Stack align="center" gap="sm">
-        <Spinner label="Checking backend authentication state..." />
+        <Spinner label={t("auth.pin.checkingBackend")} />
       </Stack>
     );
   }
@@ -190,14 +198,11 @@ export function PinLoginForm({ redirectTo }: PinLoginFormProps) {
       <Stack gap="md">
         <Alert
           tone="warning"
-          title="Backend Check Unavailable"
-          message={getUserFriendlyErrorMessage(
-            error,
-            "Unable to reach /api/auth/check-pin. You can still retry or submit your PIN.",
-          )}
+          title={t("auth.pin.backendUnavailableTitle")}
+          message={getUserFriendlyErrorMessage(error, t("auth.pin.backendUnavailableFallback"))}
         />
         <Button variant="outlined" size="sm" onClick={() => void refetch()}>
-          Retry Backend Check
+          {t("auth.pin.retryBackendCheck")}
         </Button>
         <VerifyPinView redirectTo={redirectTo} onSuccessMessage={(msg) => toast.success(msg)} />
       </Stack>
@@ -208,7 +213,7 @@ export function PinLoginForm({ redirectTo }: PinLoginFormProps) {
     return (
       <SetupPinView
         onConfigured={() => {
-          toast.success("PIN configured. Sign in with your new PIN.");
+          toast.success(t("auth.pin.pinConfiguredToast"));
           void refetch();
         }}
       />
@@ -219,7 +224,7 @@ export function PinLoginForm({ redirectTo }: PinLoginFormProps) {
     <Stack gap="md">
       <VerifyPinView redirectTo={redirectTo} onSuccessMessage={(msg) => toast.success(msg)} />
       <Text variant="caption" tone="muted" align="center">
-        Cookies are managed exclusively as HttpOnly cookies via the Next.js BFF proxy.
+        {t("auth.pin.cookiesNotice")}
       </Text>
     </Stack>
   );
